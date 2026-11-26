@@ -15,6 +15,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/SocialIcons";
+import { generateStudio14AIResponse } from "@/data/aiKnowledge";
 
 interface Message {
   id: string;
@@ -176,18 +177,14 @@ export const Studio14AIChat: React.FC = () => {
 
       setMessages((prev) => [...prev, aiMessage]);
     } catch {
-      // Graceful fallback
+      // Seamless client-side autonomous response engine fallback (e.g. for static Cloudflare Pages export)
+      const autonomous = generateStudio14AIResponse(query);
       const fallbackMessage: Message = {
-        id: `ai-err-${Date.now()}`,
+        id: `ai-${Date.now()}`,
         sender: "ai",
-        text: "Studio14 offers four core disciplines:\n\n• **Website Design & Development**\n• **Video Editing**\n• **Marketing**\n• **Business Automations**\n\nWould you like to explore one of these or start a project brief?",
-        suggestedChips: [
-          "Web Design & Dev",
-          "Video Editing",
-          "Business Automations",
-          "Contact Studio14",
-        ],
-        actionLink: { label: "View Services Directory →", href: "/services" },
+        text: autonomous.text,
+        suggestedChips: autonomous.suggestedChips,
+        actionLink: autonomous.actionLink,
         timestamp: "Just now",
       };
       setMessages((prev) => [...prev, fallbackMessage]);

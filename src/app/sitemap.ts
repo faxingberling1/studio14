@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { projectsData } from "@/data/projects";
 import { servicesData } from "@/data/services";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://studio14.creative";
 
